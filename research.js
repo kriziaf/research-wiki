@@ -1,12 +1,12 @@
 /* ============================================================
-   Smol Wiki — Search / Retrieve / View Article (MVP1)
+   Ask MD Live — Search / Retrieve / View Article (MVP1)
    Data: window.WIKI_INDEX from data/wiki-index.js (manual snapshot,
    see scripts/snapshot-wiki.mjs and spec/PHASE1_PLAN.md "MVP 1" section).
    Ingest is explicitly out of scope here.
    ============================================================ */
 
 (function () {
-  // Single source of truth for the footer's "Smol Wiki Chat vX.Y.Z" label.
+  // Single source of truth for the footer's "Ask MD Live vX.Y.Z" label.
   // Bump this when spec/PHASE1_PLAN.md records a new version — nothing else to touch.
   var APP_VERSION = '0.10.1';
 
@@ -238,12 +238,12 @@
   }
 
   var RECOMMENDED_TOPICS = [
-    { id: 'concepts/civic.ai-6-pack-of-care', question: 'What is the Civic.ai 6-Pack of Care?' },
-    { id: 'projects/smol-gardens', question: 'Who maintains Smol Gardens?' },
-    { id: 'concepts/llm-wiki-pattern', question: 'RAG vs. the LLM wiki pattern' },
-    { id: 'concepts/accountable-ai', question: 'What is Accountable AI?' },
-    { id: 'entities/betanyc', question: 'Who is BetaNYC?' },
-    { id: 'concepts/critical-ai-literacy', question: 'What is Critical AI Literacy?' }
+    { id: 'concepts/mdlive-service-basics', question: 'What is MD Live?' },
+    { id: 'concepts/dermatology-acne-treatment', question: 'Can MD Live treat acne?' },
+    { id: 'concepts/insurance-coverage-basics', question: 'Does insurance cover MD Live visits?' },
+    { id: 'concepts/mens-health-prescriptions', question: 'Can I get hair loss treatment through MD Live?' },
+    { id: 'concepts/mental-health-appointments', question: 'How do I choose a therapist on MD Live?' },
+    { id: 'concepts/pediatric-care-vaccines-wellness', question: 'Can my child get vaccines through MD Live?' }
   ];
 
   function renderTryChips() {
@@ -1779,7 +1779,7 @@
 
   function wire() {
     el('rw-doc-count').textContent = DOCS.length + ' documents indexed';
-    el('rw-footer-version').textContent = 'Smol Wiki Chat v' + APP_VERSION;
+    el('rw-footer-version').textContent = 'Ask MD Live v' + APP_VERSION;
     renderTryChips();
     renderRecentChips();
 
