@@ -1,6 +1,6 @@
 ---
 name: wiki-ingest
-description: Ingests one or more local articles (found by title in the user's configured source folders, e.g. an Obsidian "Clippings" inbox and a backup folder, or given as explicit file paths directly) into their wiki vault — copying each raw source into the vault's raw/clippings/ zone and writing or updating frontmattered concept/entity/project pages in wiki/, following the zone model and governance rules in spec/WIKI_INGEST_SPEC.md. Handles files with partial or no frontmatter (synthesizes minimal metadata rather than fabricating a source). Always presents a plan and waits for explicit approval before writing anything. Use when the user says "ingest this," "add this to the wiki," "run wiki-ingest," "pick up [file(s)]," or asks to bring an article/clipping/note into the wiki vault.
+description: Ingests one or more local articles (found by title in the user's configured source folders, e.g. an Obsidian "Clippings" inbox and a backup folder, found by default-scanning the vault's own inbox/ when no title/path is given, or given as explicit file paths directly) into their wiki vault — copying each raw source into the vault's raw/clippings/ zone and writing or updating frontmattered concept/entity/project pages in wiki/, following the zone model and governance rules in spec/WIKI_INGEST_SPEC.md. Handles files with partial or no frontmatter (synthesizes minimal metadata rather than fabricating a source). Always presents a plan and waits for explicit approval before writing anything; moves successfully-ingested source files into inbox/DONE/ afterward. Use when the user says "ingest this," "add this to the wiki," "run wiki-ingest," "check the inbox," "pick up [file(s)]," or asks to bring an article/clipping/note into the wiki vault — including with no specific target named, in which case default to scanning the inbox (Step 2).
 ---
 
 # Wiki Ingest
@@ -30,11 +30,12 @@ If this file doesn't exist, ask the user for both paths, then write the file (it
 
 ## Step 2 — Search (or take explicit paths)
 
-Two ways in:
+Three ways in:
+- **Default: scan the inbox.** If the user gives no title/fragment and no explicit path — "run wiki-ingest," "check the inbox," or the skill is inferred with no target named — recursively scan `vaultRoot/inbox/` for `.md` files, excluding `DONE/`, `drafts/`, and `migrate/` (personal drafts and a Claude-skills backlog, not wiki clippings). Group remaining candidates by top-level subfolder (typically a date folder like `MM.DD.YYYY/`, sometimes with a thematic subfolder inside it) and present the inventory — folder name, file count, rough topic — before analyzing anything. Flag likely duplicates across folders (e.g. a flat staging folder mirroring files already under a dated folder) rather than silently processing both. **Batch size guardrail**: never analyze (Step 4) more than ~5–8 source files in one pass, even within a single matched folder — if a candidate batch is bigger, propose a further split (by date, subfolder, or theme) and ask which sub-batch to run first.
 - **By title/fragment**: search every `sourceFolders` entry recursively (case-insensitive) for matching `.md` filenames.
 - **By explicit path(s)**: if the user gives one or more file paths directly (e.g. "pick up `/path/to/a.md` and `/path/to/b.md`"), use those verbatim — they don't have to live inside a configured `sourceFolders` entry. `sourceFolders` is a convenience for title-based search, not a restriction on what can be ingested.
 
-Either way, also check `vaultRoot/wiki/{concepts,entities,projects}/*.md` titles (frontmatter `title:` field, or filename) for an existing match — if found, say so; the user may still want to append new source material to it (see Step 5) rather than treating it as net-new.
+Either way, also check `vaultRoot/wiki/{concepts,entities,projects}/*.md` titles (frontmatter `title:` field, or filename) for an existing match — if found, say so; the user may still want to append new source material to it (see Step 5) rather than treating it as net-new. A title/filename match is not the only kind of overlap: also compare the candidate's `description:`/`source:`/author+title citation against the `sources:` lists and body citations of existing pages — a page can be titled very differently from the clipping it was synthesized from (a concept name vs. a raw article title) and still be the same underlying work, which still makes it an append candidate, not a new page.
 
 ## Step 3 — Disambiguate
 
@@ -84,7 +85,7 @@ End your turn here. Do not call Write/Edit until the user's next message approve
 
 ## Step 6 — Write (only after approval)
 
-Execute exactly the plan as approved (or as revised in the follow-up). After writing, report every file touched with its final path, and which were new vs. appended.
+Execute exactly the plan as approved (or as revised in the follow-up). After writing, move each ingested source file from its original `inbox/...` location to `vaultRoot/inbox/DONE/<same path relative to inbox/>`, creating parent folders as needed (matches the existing convention, e.g. `DONE/10.27.2026/tools-for-conviviality-wiki/...`, which preserves the file's path relative to `inbox/`). Report every file touched with its final path (new vs. appended) and every source file moved to `DONE/`.
 
 ## Step 7 — Guardrails
 
