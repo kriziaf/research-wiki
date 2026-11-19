@@ -1508,7 +1508,6 @@
   function askQuery(query, fresh, pinnedId) {
     query = query.trim();
     if (!query) {
-      el('rw-hint').textContent = 'Enter a question.';
       return;
     }
     el('rw-hint').textContent = '';
