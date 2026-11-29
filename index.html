@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ============================================================
-     Ask MD Live — Search / Retrieve / View Article (MVP1)
+     Smol Wiki — Search / Retrieve / View Article (MVP1)
      Files: index.html + research.css + research.js + data/wiki-index.js
      Ingest is explicitly out of scope for MVP1. See spec/PHASE1_PLAN.md.
      ============================================================ -->
@@ -8,7 +8,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ask MD Live</title>
+    <title>Smol Wiki</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
@@ -23,14 +23,14 @@
                         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2.5" y1="5.5" x2="17.5" y2="5.5"/><line x1="2.5" y1="10" x2="17.5" y2="10"/><line x1="2.5" y1="14.5" x2="17.5" y2="14.5"/></svg>
                     </button>
                     <div class="rw-menu-dropdown" id="rw-menu-dropdown">
-                        <button type="button" class="rw-menu-item" data-menu-action="home">Ask MD Live</button>
+                        <button type="button" class="rw-menu-item" data-menu-action="home">Ask Wiki</button>
                         <button type="button" class="rw-menu-item" data-menu-action="topics">Search Topics</button>
                         <button type="button" class="rw-menu-item" data-menu-action="graph">Graph View</button>
                         <button type="button" class="rw-menu-item" data-menu-action="ingest-log">Ingest Log</button>
                         <div class="rw-menu-divider"></div>
                         <button type="button" class="rw-menu-item" data-menu-action="login" title="Sign in — coming soon">Log in</button>
                     </div>
-                    <span class="rw-wordmark">Ask MD Live</span>
+                    <span class="rw-wordmark">Smol Wiki</span>
                 </div>
                 <div class="rw-topbar-right">
                     <span class="rw-doc-count" id="rw-doc-count"></span>
@@ -87,13 +87,13 @@
                             <path d="M12 11C12 6 8 4 4 4c0 5 2 8 8 7Z"/>
                             <path d="M12 13c0-5 4-7 8-7 0 5-2 8-8 7Z"/>
                         </svg>
-                        <h1>Ask MD Live</h1>
-                        <p>Ask about symptoms, prescriptions, insurance, or appointments — every answer traces back to a source article from the MD Live help center.</p>
+                        <h1>Ask Smol wiki</h1>
+                        <p>Ask about civic tech, AI ethics, or SLMs — every answer traces back to a source document from the ingested vault.</p>
                     </div>
 
                     <div class="rw-search-wrap">
                         <div class="rw-search-pill">
-                            <input id="rw-input" type="text" placeholder="Ask about symptoms, prescriptions, insurance, or appointments…" autocomplete="off" />
+                            <input id="rw-input" type="text" placeholder="Ask about civic tech, AI ethics, or SLMs…" autocomplete="off" />
                             <button class="rw-clear-input" id="rw-clear-input" aria-label="Clear" type="button" style="display:none">
                                 <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
                             </button>
@@ -214,6 +214,7 @@
             </main>
 
             <footer class="rw-footer">
+                <a class="rw-footer-link" href="https://opencivic.tech" target="_blank" rel="noopener noreferrer">Created for Open Civic Tech</a>
                 <span class="rw-footer-version" id="rw-footer-version"></span>
             </footer>
         </div>
