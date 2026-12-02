@@ -263,6 +263,21 @@
     });
   }
 
+  function renderHubChips() {
+    var hubs = DOCS.filter(function (d) { return d.type === 'synthesis'; });
+    var section = el('rw-hubs-section');
+    if (!hubs.length) { section.style.display = 'none'; return; }
+    section.style.display = '';
+    var wrap = el('rw-hub-chips');
+    wrap.innerHTML = hubs.map(function (d) {
+      return '<button type="button" class="rw-chip" data-open="' + escapeHtml(d.id) + '">' +
+        '<span class="rw-type-dot ' + d.type + '"></span><span>' + escapeHtml(d.title) + '</span></button>';
+    }).join('');
+    wrap.querySelectorAll('[data-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () { openArticle(btn.dataset.open, true); });
+    });
+  }
+
   function findRelated(doc) {
     var tagSet = {};
     doc.tags.forEach(function (t) { tagSet[t] = true; });
@@ -1780,6 +1795,7 @@
   function wire() {
     el('rw-doc-count').textContent = DOCS.length + ' documents indexed';
     el('rw-footer-version').textContent = 'Smol Wiki Chat v' + APP_VERSION;
+    renderHubChips();
     renderTryChips();
     renderRecentChips();
 
